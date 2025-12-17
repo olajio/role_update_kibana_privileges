@@ -1,0 +1,61 @@
+{
+  "clusters": {
+    "prod": {
+      "url": "https://prod-elasticsearch:9200",
+      "api_key": "YOUR_PROD_API_KEY_HERE",
+      "verify_ssl": false,
+      "description": "Production Elasticsearch cluster"
+    },
+    "qa": {
+      "url": "https://qa-elasticsearch:9200",
+      "api_key": "YOUR_QA_API_KEY_HERE",
+      "verify_ssl": false,
+      "description": "QA Elasticsearch cluster"
+    },
+    "dev": {
+      "url": "https://dev-elasticsearch:9200",
+      "api_key": "YOUR_DEV_API_KEY_HERE",
+      "verify_ssl": false,
+      "description": "Development Elasticsearch cluster"
+    },
+    "ccs": {
+      "url": "https://ccs-elasticsearch:9200",
+      "kibana_url": "https://ccs-kibana:5601",
+      "api_key": "YOUR_CCS_API_KEY_HERE",
+      "verify_ssl": false,
+      "description": "Cross-Cluster Search Elasticsearch cluster"
+    }
+  },
+  "defaults": {
+    "remote_inject_patterns": ["partial-*", "restored-*"],
+    "ccs_inject_patterns": ["partial-*", "restored-*", "elastic-cloud-logs-*"],
+    "ccs_kibana_privileges": [
+      "feature_canvas.minimal_read",
+      "feature_canvas.generate_report",
+      "feature_maps.read",
+      "feature_ml.read",
+      "feature_graph.read",
+      "feature_dev_tools.read",
+      "feature_savedObjectsTagging.all",
+      "feature_logs.read",
+      "feature_infrastructure.read",
+      "feature_apm.read",
+      "feature_uptime.read",
+      "feature_savedObjectsManagement.read",
+      "feature_discover.minimal_read",
+      "feature_discover.url_create",
+      "feature_discover.store_search_session",
+      "feature_discover.generate_report",
+      "feature_dashboard.minimal_read",
+      "feature_dashboard.url_create",
+      "feature_dashboard.store_search_session",
+      "feature_dashboard.generate_report",
+      "feature_dashboard.download_csv_report",
+      "feature_visualize.minimal_read",
+      "feature_visualize.url_create",
+      "feature_visualize.generate_report"
+    ],
+    "remote_clusters": ["prod", "qa", "dev"],
+    "ccs_cluster": "ccs"
+  }
+}
